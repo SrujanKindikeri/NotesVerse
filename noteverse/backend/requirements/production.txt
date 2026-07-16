@@ -1,0 +1,9 @@
+-r base.txt
+
+# ─── Production ──────────────────────────────────────────────
+gunicorn==23.0.0
+uvicorn[standard]==0.32.1
+django-storages[s3]==1.14.4
+boto3==1.35.86
+sentry-sdk[django]==2.19.2
+django-csp==3.8

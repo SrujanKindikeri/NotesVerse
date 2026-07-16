@@ -1,0 +1,67 @@
+# ─── Build tooling (required for some packages on Python 3.13) ─
+setuptools>=75.0.0
+wheel>=0.45.0
+
+# ─── Django Core ─────────────────────────────────────────────
+Django==5.1.4
+djangorestframework==3.15.2
+django-cors-headers==4.6.0
+django-filter==24.3
+django-extensions==3.2.3
+
+# ─── Authentication ───────────────────────────────────────────
+djangorestframework-simplejwt==5.3.1
+social-auth-app-django==5.4.2
+dj-rest-auth==7.0.0
+django-allauth==65.3.0
+
+# ─── Database ────────────────────────────────────────────────
+psycopg2-binary==2.9.10
+django-redis==5.4.0
+
+# ─── Task Queue ──────────────────────────────────────────────
+celery==5.4.0
+redis==5.2.1
+django-celery-beat==2.7.0
+django-celery-results==2.5.1
+kombu==5.4.2
+
+# ─── Storage & Files ─────────────────────────────────────────
+Pillow==11.0.0
+django-storages==1.14.4
+python-magic==0.4.27
+
+# ─── API Documentation ───────────────────────────────────────
+drf-spectacular==0.28.0
+
+# ─── AI & ML ─────────────────────────────────────────────────
+# Pin CPU-only torch to avoid pulling 2GB+ CUDA packages
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.7.0+cpu
+torchaudio==2.7.0+cpu
+langchain==0.3.13
+langchain-community==0.3.13
+langchain-ollama==0.2.2
+chromadb==0.6.0
+sentence-transformers==3.3.1
+
+# ─── OCR ─────────────────────────────────────────────────────
+pytesseract==0.3.13
+pdf2image==1.17.0
+PyMuPDF==1.25.1
+
+# ─── Speech / Transcription ──────────────────────────────────
+faster-whisper==1.1.0
+
+# ─── Utils ───────────────────────────────────────────────────
+python-dotenv==1.0.1
+python-decouple==3.8
+gunicorn==23.0.0
+whitenoise==6.8.2
+channels==4.2.0
+channels-redis==4.2.1
+django-cleanup==9.0.0
+django-simple-history==3.8.0
+bleach==6.2.0
+markdown==3.7
+Pygments==2.18.0

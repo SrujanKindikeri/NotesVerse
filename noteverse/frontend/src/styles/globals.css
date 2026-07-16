@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design Tokens ────────────────────────────────────────── */
+@layer base {
+  :root {
+    /* Light mode */
+    --background:  0 0% 99%;
+    --foreground:  222 47% 11%;
+
+    --card:        0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover:     0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary:     226 100% 67%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary:   220 14% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted:       220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent:      220 14% 96%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border:      220 13% 91%;
+    --input:       220 13% 91%;
+    --ring:        226 100% 67%;
+
+    --radius:      0.75rem;
+
+    --surface-50:  220 33% 98%;
+    --surface-100: 220 23% 97%;
+    --surface-200: 220 16% 94%;
+    --surface-300: 220 13% 91%;
+
+    /* Sidebar */
+    --sidebar-width: 260px;
+    --header-height: 60px;
+  }
+
+  .dark {
+    --background:  224 20% 8%;
+    --foreground:  213 31% 91%;
+
+    --card:        224 20% 11%;
+    --card-foreground: 213 31% 91%;
+
+    --popover:     224 20% 11%;
+    --popover-foreground: 213 31% 91%;
+
+    --primary:     226 100% 67%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary:   224 20% 16%;
+    --secondary-foreground: 213 31% 91%;
+
+    --muted:       224 20% 16%;
+    --muted-foreground: 215 16% 57%;
+
+    --accent:      224 20% 16%;
+    --accent-foreground: 213 31% 91%;
+
+    --destructive: 0 63% 55%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border:      224 20% 18%;
+    --input:       224 20% 18%;
+    --ring:        226 100% 67%;
+
+    --surface-50:  224 20% 10%;
+    --surface-100: 224 20% 12%;
+    --surface-200: 224 20% 15%;
+    --surface-300: 224 20% 18%;
+  }
+}
+
+/* ─── Base Styles ──────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-1.5 h-1.5;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-border;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/40;
+  }
+
+  /* Focus ring */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-primary/20 text-foreground;
+  }
+}
+
+/* ─── Component Utilities ──────────────────────────────────── */
+@layer components {
+  .glass {
+    @apply bg-white/70 dark:bg-white/5 backdrop-blur-xl border border-white/20 dark:border-white/10;
+  }
+
+  .glass-card {
+    @apply glass rounded-2xl shadow-soft p-6;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-brand bg-clip-text text-transparent;
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium
+           text-muted-foreground transition-all duration-150
+           hover:bg-accent hover:text-accent-foreground
+           focus-visible:ring-2 focus-visible:ring-ring;
+  }
+
+  .sidebar-item-active {
+    @apply bg-primary/10 text-primary hover:bg-primary/15;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-muted;
+  }
+
+  .shimmer {
+    @apply relative overflow-hidden before:absolute before:inset-0
+           before:bg-gradient-to-r before:from-transparent
+           before:via-white/10 before:to-transparent
+           before:animate-shimmer;
+    background-size: 200% 100%;
+  }
+
+  /* Prose overrides for dark mode */
+  .prose-noteverse {
+    @apply prose prose-neutral dark:prose-invert max-w-none;
+    @apply prose-headings:font-semibold prose-headings:tracking-tight;
+    @apply prose-code:rounded prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5
+           prose-code:font-mono prose-code:text-sm prose-code:before:content-none
+           prose-code:after:content-none;
+    @apply prose-a:text-primary prose-a:no-underline hover:prose-a:underline;
+  }
+}
+
+/* ─── Utility Layer ────────────────────────────────────────── */
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .text-balance { text-wrap: balance; }
+  .text-pretty  { text-wrap: pretty; }
+
+  .bg-dot-pattern {
+    background-image: radial-gradient(circle, hsl(var(--border)) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .bg-grid-pattern {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.5) 1px, transparent 1px),
+      linear-gradient(to right, hsl(var(--border) / 0.5) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
